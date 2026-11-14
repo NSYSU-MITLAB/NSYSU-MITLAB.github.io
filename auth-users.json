@@ -1,4 +1,143 @@
 {
-  "_schema": "Each user requires username, displayName, passwordHash (lowercase SHA-256 hex), and profileUrl (/member/...html). Optional: displayNameEn and profileUrlEn.",
-  "users": []
+  "_schema": "users contains enabled accounts and requires username, displayName, passwordHash (lowercase SHA-256 hex), and profileUrl. pendingUsers contains profile metadata only and is not accepted for login.",
+  "users": [
+    {
+      "username": "M153040021",
+      "displayName": "徐柏鈞",
+      "displayNameEn": "Syu Bo-Jyun",
+      "profileUrl": "/member/115SyuBoJyun/personal.html",
+      "profileUrlEn": "/member/115SyuBoJyun/personal_en.html",
+      "grade": "115",
+      "passwordHash": "ee79976c9380d5e337fc1c095ece8c8f22f91f306ceeb161fa51fecede2c4ba1"
+    }
+  ],
+  "pendingUsers": [
+    {
+      "username": "M153040014",
+      "displayName": "莊鈞程",
+      "displayNameEn": "Chuang Chun-Cheng",
+      "profileUrl": "/member/115ChuangChunCheng/personal.html",
+      "profileUrlEn": "/member/115ChuangChunCheng/personal_en.html",
+      "grade": "115",
+      "status": "pending_password_setup"
+    },
+    
+    {
+      "username": "M153040022",
+      "displayName": "邱禾朋",
+      "displayNameEn": "Chiu Ho Peng",
+      "profileUrl": "/member/115ChiuHoPeng/personal.html",
+      "profileUrlEn": "/member/115ChiuHoPeng/personal_en.html",
+      "grade": "115",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M153040052",
+      "displayName": "蘇振翔",
+      "displayNameEn": "Su Zhen-Xiang",
+      "profileUrl": "/member/115SuZhenXiang/personal.html",
+      "profileUrlEn": "/member/115SuZhenXiang/personal_en.html",
+      "grade": "115",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M153040060",
+      "displayName": "陳庭瑋",
+      "displayNameEn": "Chen Ting-Wei",
+      "profileUrl": "/member/115ChenTingWei/personal.html",
+      "profileUrlEn": "/member/115ChenTingWei/personal_en.html",
+      "grade": "115",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M153040109",
+      "displayName": "吳梓豪",
+      "displayNameEn": "Wu Tzu Hao",
+      "profileUrl": "/member/115WuTzuHao/personal.html",
+      "profileUrlEn": "/member/115WuTzuHao/personal_en.html",
+      "grade": "115",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M143040021",
+      "displayName": "方凱禾",
+      "displayNameEn": "Fang Kai-Ho",
+      "profileUrl": "/member/he/personal.html",
+      "profileUrlEn": "/member/he/personal_en.html",
+      "grade": "114",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M143040023",
+      "displayName": "李承祐",
+      "displayNameEn": "Li Cheng-You",
+      "profileUrl": "/member/yo/personal.html",
+      "profileUrlEn": "/member/yo/personal_en.html",
+      "grade": "114",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M143040029",
+      "displayName": "馮敬杰",
+      "displayNameEn": "Feng Jing-Jie",
+      "profileUrl": "/member/jay/personal.html",
+      "profileUrlEn": "/member/jay/personal_en.html",
+      "grade": "114",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M143040058",
+      "displayName": "魏莉錹",
+      "displayNameEn": "Wei Li-Ken",
+      "profileUrl": "/member/liken/personal.html",
+      "profileUrlEn": "/member/liken/personal_en.html",
+      "grade": "114",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M133040016",
+      "displayName": "呂慧淇",
+      "displayNameEn": "Liu Huei-Chi",
+      "profileUrl": "/member/113hcLiu/personal.html",
+      "profileUrlEn": "/member/113hcLiu/personal_en.html",
+      "grade": "113",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M133040028",
+      "displayName": "張淳瑜",
+      "displayNameEn": "Chang Chun-Yu",
+      "profileUrl": "/member/113cychang/personal.html",
+      "profileUrlEn": "/member/113cychang/personal_en.html",
+      "grade": "113",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M133040065",
+      "displayName": "盧威宇",
+      "displayNameEn": "Lu Wei-Yu",
+      "profileUrl": "/member/113wylu/personal.html",
+      "profileUrlEn": "/member/113wylu/personal_en.html",
+      "grade": "113",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M133040086",
+      "displayName": "魏梵笙",
+      "displayNameEn": "Wei Fan-Sheng",
+      "profileUrl": "/member/113fswei/personal.html",
+      "profileUrlEn": "/member/113fswei/personal_en.html",
+      "grade": "113",
+      "status": "pending_password_setup"
+    },
+    {
+      "username": "M133040092",
+      "displayName": "黃麒禎",
+      "displayNameEn": "Huang Chi-Chen",
+      "profileUrl": "/member/113cchuang/personal.html",
+      "profileUrlEn": "/member/113cchuang/personal_en.html",
+      "grade": "113",
+      "status": "pending_password_setup"
+    }
+  ]
 }

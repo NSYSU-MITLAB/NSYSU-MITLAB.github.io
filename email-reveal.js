@@ -1,49 +1,94 @@
 (function () {
-  function redirectToLogin() {
-    var returnTo = window.location.pathname + window.location.search + window.location.hash;
-    var loginUrl = "/login.html?returnTo=" + encodeURIComponent(returnTo);
-
-    if (/_en\.html$/i.test(window.location.pathname)) {
-      loginUrl += "&lang=en";
-    }
-
-    window.location.href = loginUrl;
+  function isEmailHeading(element) {
+    return element && /^H[1-6]$/.test(element.tagName) &&
+      /^(e-?mail|電子郵件)/i.test(element.textContent.trim());
   }
 
-  function revealEmail(button) {
-    if (!window.LabAuth || !window.LabAuth.isLoggedIn()) {
-      redirectToLogin();
+  function hideStudentEmail(placeholder) {
+    var table = placeholder.closest("table.info");
+
+    if (table) {
+      var headers = table.querySelectorAll("th");
+      var cell = placeholder.closest("td");
+      var i;
+
+      for (i = 0; i < headers.length; i += 1) {
+        if (/^(e-?mail|電子郵件)/i.test(headers[i].textContent.trim())) {
+          headers[i].parentNode.removeChild(headers[i]);
+        }
+      }
+
+      if (cell && cell.parentNode) {
+        cell.parentNode.removeChild(cell);
+      } else if (placeholder.parentNode) {
+        placeholder.parentNode.removeChild(placeholder);
+      }
       return;
     }
 
-    var codes = button.getAttribute("data-email-code").split(",");
-    var address = "";
-    var i;
-    var link = document.createElement("a");
+    var list = placeholder.closest("ul");
+    var heading = list && list.previousElementSibling;
 
-    for (i = 0; i < codes.length; i += 1) {
-      address += String.fromCharCode(Number(codes[i]));
+    if (isEmailHeading(heading)) {
+      heading.parentNode.removeChild(heading);
+      list.parentNode.removeChild(list);
+    } else if (placeholder.parentNode) {
+      placeholder.parentNode.removeChild(placeholder);
     }
-
-    link.href = "mailto:" + address;
-    link.appendChild(document.createTextNode(address));
-    button.parentNode.replaceChild(link, button);
   }
 
-  document.addEventListener("click", function (event) {
-    var button = event.target;
+  function renderEmails() {
+    var placeholders = document.querySelectorAll(".email-reveal[data-email-code]");
+    var loggedIn = window.LabAuth && window.LabAuth.isLoggedIn();
+    var i;
 
-    while (
-      button &&
-      button !== document &&
-      !(button.tagName && button.tagName.toLowerCase() === "button" &&
-        button.className.indexOf("email-reveal") !== -1)
-    ) {
-      button = button.parentNode;
+    for (i = 0; i < placeholders.length; i += 1) {
+      var placeholder = placeholders[i];
+      var code = placeholder.getAttribute("data-email-code");
+      var replacement = document.createElement(loggedIn ? "a" : "span");
+      var address = "";
+      var characters;
+      var j;
+
+      placeholder.removeAttribute("data-email-code");
+
+      if (!loggedIn) {
+        hideStudentEmail(placeholder);
+        continue;
+      }
+
+      replacement.className = loggedIn ? "email-address" : "email-hidden";
+
+      characters = code.split(",");
+      for (j = 0; j < characters.length; j += 1) {
+        address += String.fromCharCode(Number(characters[j]));
+      }
+
+      replacement.href = "mailto:" + address;
+      replacement.appendChild(document.createTextNode(address));
+
+      placeholder.parentNode.replaceChild(replacement, placeholder);
+    }
+  }
+
+  function loadAuthUi() {
+    if (window.LabAuth) {
+      renderEmails();
+      return;
     }
 
-    if (button && button !== document) {
-      revealEmail(button);
-    }
-  });
+    var script = document.createElement("script");
+    script.src = "/auth-ui.js";
+    script.onload = renderEmails;
+    script.onerror = function () {
+      console.error("Could not load the lab login UI; student email addresses remain hidden.");
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadAuthUi);
+  } else {
+    loadAuthUi();
+  }
 })();

@@ -1,53 +1,34 @@
 (function () {
   var SESSION_KEY = "mitlab.auth.session.v1";
-  var PASSWORD_OVERRIDES_KEY = "mitlab.auth.password-overrides.v1";
   var usersPromise;
   var english = /(?:^|[?&])lang=en(?:&|$)/i.test(window.location.search) ||
     /_en\.html$/i.test(window.location.pathname);
   var text = english ? {
     login: "Log in",
     profile: "Profile",
-    changePassword: "Change password",
     logout: "Log out",
     username: "Account",
     password: "Password",
-    currentPassword: "Current password",
-    newPassword: "New password",
-    confirmPassword: "Confirm new password",
     submitLogin: "Log in",
-    submitPassword: "Change password",
     noAccounts: "No student accounts have been configured yet. Please contact the lab administrator.",
     invalidLogin: "The account or password is incorrect.",
-    passwordMismatch: "The new passwords do not match.",
-    passwordChanged: "Password changed in this browser. This static demo cannot update the JSON file.",
     loggedOut: "You have been logged out.",
     accountUnavailable: "Account data could not be loaded. Please try again later.",
-    passwordUnavailable: "The password could not be verified in this browser.",
     required: "Please fill in all fields.",
-    goHome: "Return to home page",
-    localOnly: "This front-end demo stores password changes only in this browser. They do not update auth-users.json or sync to other devices."
+    goHome: "Return to home page"
   } : {
     login: "登入",
     profile: "個人資料",
-    changePassword: "修改密碼",
     logout: "登出",
     username: "帳號",
     password: "密碼",
-    currentPassword: "目前密碼",
-    newPassword: "新密碼",
-    confirmPassword: "確認新密碼",
     submitLogin: "登入",
-    submitPassword: "修改密碼",
     noAccounts: "目前尚未設定學生帳號，請洽實驗室管理者。",
     invalidLogin: "帳號或密碼錯誤。",
-    passwordMismatch: "兩次輸入的新密碼不一致。",
-    passwordChanged: "密碼已修改，但僅儲存在目前瀏覽器；此靜態示範版無法更新 JSON 檔。",
     loggedOut: "已登出。",
     accountUnavailable: "無法載入帳號資料，請稍後再試。",
-    passwordUnavailable: "目前瀏覽器無法驗證密碼。",
     required: "請填寫所有欄位。",
-    goHome: "回首頁",
-    localOnly: "此純前端示範版的修改密碼只儲存在目前瀏覽器，不會更新 auth-users.json，也不會同步至其他裝置。"
+    goHome: "回首頁"
   };
 
   function readSession() {
@@ -124,34 +105,10 @@
       });
   }
 
-  function readPasswordOverrides() {
-    var serialized = window.localStorage.getItem(PASSWORD_OVERRIDES_KEY);
-
-    if (!serialized) {
-      return {};
-    }
-
-    try {
-      return JSON.parse(serialized);
-    } catch (error) {
-      console.error("Could not parse locally saved password changes.", error);
-      throw new Error(text.passwordUnavailable);
-    }
-  }
-
-  function getExpectedHash(user) {
-    var overrides = readPasswordOverrides();
-    return overrides[user.username.toLowerCase()] || user.passwordHash.toLowerCase();
-  }
-
   function verifyPassword(user, password) {
     return hashPassword(password).then(function (hash) {
-      return hash === getExpectedHash(user);
+      return hash === user.passwordHash.toLowerCase();
     });
-  }
-
-  function getLanguageUrl(path) {
-    return path + (english ? "?lang=en" : "");
   }
 
   function safeReturnTarget(candidate) {
@@ -162,7 +119,7 @@
     try {
       var target = new URL(candidate, window.location.origin);
       if (target.origin !== window.location.origin ||
-          /\/(?:login|change-password)\.html$/i.test(target.pathname)) {
+          /\/login\.html$/i.test(target.pathname)) {
         return "/index.html";
       }
       return target.pathname + target.search + target.hash;
@@ -221,7 +178,6 @@
         trigger.setAttribute("aria-expanded", String(!menu.hidden));
       });
       createMenuLink(menu, text.profile, getLocalizedProfile(session));
-      createMenuLink(menu, text.changePassword, getLanguageUrl("/change-password.html"));
 
       var logout = document.createElement("button");
       logout.type = "button";
@@ -353,68 +309,6 @@
     });
   }
 
-  function initializePasswordPage() {
-    var form = document.getElementById("auth-password-form");
-    var status = document.getElementById("auth-status");
-    var session = readSession();
-
-    if (!form) {
-      return;
-    }
-
-    if (!session) {
-      window.location.replace(loginUrl(
-        window.location.pathname + window.location.search + window.location.hash
-      ));
-      return;
-    }
-
-    form.addEventListener("submit", function (event) {
-      var currentPassword;
-      var newPassword;
-      var confirmation;
-
-      event.preventDefault();
-      currentPassword = document.getElementById("auth-current-password").value;
-      newPassword = document.getElementById("auth-new-password").value;
-      confirmation = document.getElementById("auth-confirm-password").value;
-
-      if (!currentPassword || !newPassword || !confirmation) {
-        setStatus(status, text.required, true);
-        return;
-      }
-      if (newPassword !== confirmation) {
-        setStatus(status, text.passwordMismatch, true);
-        return;
-      }
-
-      setStatus(status, "", false);
-      loadUsers().then(function (users) {
-        var user = users.filter(function (candidate) {
-          return candidate.username.toLowerCase() === session.username.toLowerCase();
-        })[0];
-
-        if (!user) {
-          throw new Error(text.accountUnavailable);
-        }
-        return verifyPassword(user, currentPassword).then(function (valid) {
-          if (!valid) {
-            throw new Error(text.invalidLogin);
-          }
-          return hashPassword(newPassword).then(function (hash) {
-            var overrides = readPasswordOverrides();
-            overrides[user.username.toLowerCase()] = hash;
-            window.localStorage.setItem(PASSWORD_OVERRIDES_KEY, JSON.stringify(overrides));
-            setStatus(status, text.passwordChanged, false);
-            form.reset();
-          });
-        });
-      }).catch(function (error) {
-        setStatus(status, error.message || text.accountUnavailable, true);
-      });
-    });
-  }
-
   function initialize() {
     var stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
@@ -424,7 +318,6 @@
     protectEmailButtons();
     mountWidget();
     initializeLoginPage();
-    initializePasswordPage();
   }
 
   window.LabAuth = {
