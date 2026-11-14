@@ -1,0 +1,102 @@
+.lab-auth-widget {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 10000;
+  color: #173c2a;
+  font: 14px/1.4 Arial, "Noto Sans TC", sans-serif;
+}
+
+.lab-auth-widget button,
+.lab-auth-widget a {
+  box-sizing: border-box;
+  color: #173c2a;
+  font: inherit;
+}
+
+.lab-auth-trigger {
+  border: 1px solid #79917f;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  padding: 7px 12px;
+}
+
+.lab-auth-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 150px;
+  padding: 4px 0;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.lab-auth-menu[hidden] {
+  display: none;
+}
+
+.lab-auth-menu a,
+.lab-auth-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px 12px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.lab-auth-menu a:hover,
+.lab-auth-menu button:hover,
+.lab-auth-menu a:focus,
+.lab-auth-menu button:focus {
+  background: #edf4ee;
+}
+
+.lab-auth-page {
+  box-sizing: border-box;
+  max-width: 440px;
+  margin: 56px auto;
+  padding: 24px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font: 16px/1.5 Arial, "Noto Sans TC", sans-serif;
+}
+
+.lab-auth-page h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.lab-auth-page label {
+  display: block;
+  margin: 12px 0 4px;
+}
+
+.lab-auth-page input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+}
+
+.lab-auth-page button {
+  margin-top: 16px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.lab-auth-status {
+  min-height: 1.5em;
+  color: #9b1c1c;
+}
+
+.lab-auth-note {
+  color: #555;
+  font-size: 13px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+ <HEAD>
+  <TITLE>�w�� Apache �����պ�</TITLE>
+ </HEAD>
+ <!-- Background white, links blue (unvisited), navy (visited), red (active)-->
+ <BODY
+  BGCOLOR="#FFFFFF"
+  TEXT="#000000"
+  LINK="#0000FF"
+  VLINK="#000080"
+  ALINK="#FF0000"
+ >
+
+
+<P>
+�p�G�A�i�H�ݨ������A�o��ܧA�� 
+<A HREF="https://httpd.apache.org/">Apache Web Server</A>
+�w�g�w�˦��\�C
+�A�i�H�W�[���e��o�ӥؿ��A�Χ�o�Ӻ�����C<P>
+
+<P><HR WIDTH="50%" SIZE="8">
+
+<H2 ALIGN="CENTER">�S���ݨ�A�Q�ݪ���� ?</H2>
+
+<P>
+�o�Ӻ���ҥH�|�b�o�ءA���O�]����޲z�̤w�g���o�Ӻ���]�w�C
+�Y�����D, �лP <STRONG>���@�o�Ӧ��A�����H���p��</STRONG>�C
+Apache �n�����|�A�]�N�O�}�o�o�M�n�骺���A�P����õL������Y�A
+�ӥB�]�L�k���A�ѨM�]�w�W�����D�C
+
+<P><HR WIDTH="50%" SIZE="8">
+
+<P>
+Apache ��
+<A HREF="/manual/">���</A>
+�w�g�]�t�b�Ӫ������C
+
+<P>
+�A�i�H�b�ϥ� Apache ������A���W�A�ۥѪ��ϥΤU�����ϥܡA
+�P�±z�ϥ� Apache�I
+<BR><BR>
+<DIV ALIGN="CENTER"><IMG SRC="apache_pb.gif" ALT=""></DIV>
+
+</BODY>
+</HTML>

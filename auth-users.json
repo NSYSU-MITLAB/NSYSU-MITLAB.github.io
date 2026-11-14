@@ -1,0 +1,4 @@
+{
+  "_schema": "Each user requires username, displayName, passwordHash (lowercase SHA-256 hex), and profileUrl (/member/...html). Optional: displayNameEn and profileUrlEn.",
+  "users": []
+}

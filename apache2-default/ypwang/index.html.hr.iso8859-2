@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2">
+<title>Testna Stranica Apache Instalacije</title>
+</head>
+<!-- Background white, links blue (unvisited), navy (visited), red
+(active) -->
+<body bgcolor="#FFFFFF" text="#000000" link="#0000FF"
+vlink="#000080" alink="#FF0000">
+<h2 align="center">�estitamo! Apache web poslu�itelj funkcionira!</h2>
+<p>Ukoliko vidite ovu stranicu, to zna�i da je instalacija <a
+href="https://www.apache.org/foundation/preFAQ.html">Apache web poslu�itelja</a> uspje�no izvr�ena na ovom ra�unalu.
+Sada mo�ete dodati sadr�aj u ovaj direktorij te promijeniti ovu stranicu.</p>
+
+<hr width="50%" size="8" />
+<h2 align="center">O�ekivali ste neku drugu stranicu?</h2>
+
+<p>Ovu stranica vidite stoga �to je administrator ovog poslu�itelja promijenio
+konfiguraciju. Apache Softver Fondacija napisala je softver koji koristi
+administrator ovog web poslu�itelja i nije odgovorna za njegovo odr�avanje! Zbog toga vas molimo da se za
+sva pitanja obratite <strong>administratoru ili osobi odgovornoj za odr�avanje ovog poslu�itelja.</strong></p>
+
+<hr width="50%" size="8" />
+<p>Ovdje se nalazi <a href="/manual/">Dokumentacija</a> o Apache web poslu�itelju
+(engleski).</p>
+
+<p>Donju sli�icu mo�ete slobodno koristiti na stranicama ovog veb poslu�itelja.
+Hvala vam �to koristite Apache!</p>
+
+<div align="center"><img src="apache_pb.gif" alt="Apache Web Poslu�itelj" /></div>
+</body>
+</html>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登入 - 多媒體資訊技術實驗室</title>
+  <link rel="stylesheet" href="/auth-ui.css" />
+  <script src="/auth-ui.js" defer></script>
+</head>
+<body>
+  <main class="lab-auth-page">
+    <h1>登入</h1>
+    <form id="auth-login-form">
+      <label for="auth-username">帳號</label>
+      <input id="auth-username" name="username" type="text" autocomplete="username" required />
+      <label for="auth-password">密碼</label>
+      <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+      <button id="auth-login-submit" type="submit">登入</button>
+    </form>
+    <p id="auth-status" class="lab-auth-status" aria-live="polite"></p>
+    <p class="lab-auth-note">目前尚未設定學生帳號時，請洽實驗室管理者。此純前端示範版不能防止直接讀取資料或偽造登入，請勿用於保護正式帳密或敏感資料。</p>
+    <p><a id="auth-home-link" href="/index.html">回首頁</a></p>
+  </main>
+  <script>
+    (function () {
+      if (!/(?:^|[?&])lang=en(?:&|$)/i.test(window.location.search)) {
+        return;
+      }
+      document.documentElement.lang = "en";
+      document.title = "Log in - Multimedia Information Technology Lab";
+      document.querySelector(".lab-auth-page h1").textContent = "Log in";
+      document.querySelector('label[for="auth-username"]').textContent = "Account";
+      document.querySelector('label[for="auth-password"]').textContent = "Password";
+      document.getElementById("auth-login-submit").textContent = "Log in";
+      document.querySelector(".lab-auth-note").textContent =
+        "No student accounts have been configured yet. Please contact the lab administrator. This front-end demo cannot prevent direct data access or forged login states; do not use it to protect real credentials or sensitive data.";
+      document.getElementById("auth-home-link").textContent = "Return to home page";
+      document.getElementById("auth-home-link").href = "/index_en.html";
+    })();
+  </script>
+</body>
+</html>
