@@ -57,6 +57,11 @@
     return session;
   }
 
+  function isValidProfileUrl(profileUrl) {
+    return typeof profileUrl === "string" &&
+      /^\/(?:member\/.+\.html|index(?:_en)?\.html)(?:[?#].*)?$/i.test(profileUrl);
+  }
+
   function loadUsers() {
     if (!usersPromise) {
       usersPromise = window.fetch("/auth-users.json", { cache: "no-store" })
@@ -75,8 +80,7 @@
                 typeof user.displayName !== "string" ||
                 typeof user.passwordHash !== "string" ||
                 !/^[a-f0-9]{64}$/i.test(user.passwordHash) ||
-                typeof user.profileUrl !== "string" ||
-                !/^\/member\/.+\.html(?:[?#].*)?$/i.test(user.profileUrl)) {
+                !isValidProfileUrl(user.profileUrl)) {
               throw new Error("An account in auth-users.json is missing required fields.");
             }
           });
@@ -242,8 +246,7 @@
   function getLocalizedProfile(session) {
     var profile = english ? (session.profileUrlEn || session.profileUrl) : session.profileUrl;
 
-    if (typeof profile !== "string" ||
-        !/^\/member\/.+\.html(?:[?#].*)?$/i.test(profile)) {
+    if (!isValidProfileUrl(profile)) {
       return "/mem.html";
     }
     return profile;
