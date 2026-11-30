@@ -219,6 +219,7 @@
     document.addEventListener("click", function (event) {
       var target = event.target;
       var isEmailButton;
+      var isPublicEmail;
 
       while (target && target !== document) {
         isEmailButton = target.tagName &&
@@ -234,6 +235,15 @@
       }
 
       if (isEmailButton && !readSession()) {
+        isPublicEmail = target && (
+          target.hasAttribute("data-public-email") ||
+          (/^\/member\/(?:113[^/]+|115[^/]+|he|yo|jay|liken)\/personal(?:_en)?\.html$/i.test(window.location.pathname)) ||
+          (target.closest("table.info") &&
+            /^(113|114|115)$/.test(target.closest("table.info").getAttribute("aria-label") || ""))
+        );
+        if (isPublicEmail) {
+          return;
+        }
         event.preventDefault();
         event.stopImmediatePropagation();
         window.location.href = loginUrl(
